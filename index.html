@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLARIS â Space-Based Laser Defense | Prometheus Solar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --color-gold: #d4943a;
+            --color-cyan: #00b4d8;
+            --color-white: #ffffff;
+            --color-gray-200: #e5e5ea;
+            --color-gray-500: #888888;
+            --color-gray-800: #1c1c24;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--color-white);
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+            font-weight: 300;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s var(--transition-smooth);
+            background-color: transparent;
+        }
+
+        nav.scrolled {
+            background-color: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .nav-menu li a {
+            transition: color 0.4s var(--transition-smooth);
+        }
+
+        .nav-menu li a:hover {
+            color: var(--color-cyan);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--color-white);
+            text-shadow: 0 0 40px rgba(0, 180, 216, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-cyan);
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.4s var(--transition-smooth);
+            border-radius: 0;
+            border: 1px solid transparent;
+            background-color: transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--color-gold);
+            color: var(--bg-dark);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--color-gold);
+            box-shadow: 0 0 20px rgba(212, 148, 58, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-white);
+            border: 1px solid var(--color-white);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-cyan);
+            color: var(--color-cyan);
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--color-cyan);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            padding: 120px 60px;
+            background-color: var(--bg-dark);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        /* Problem Section */
+        .problem-statement {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(24px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 80px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .problem-statement strong {
+            color: var(--color-gold);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(32px, 4vw, 64px);
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--color-cyan);
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-gray-500);
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Solution Section */
+        .solution-heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .solution-subtitle {
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-cyan);
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .payloads-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .payload-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .payload-card:hover {
+            border-color: rgba(0, 180, 216, 0.3);
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.1);
+        }
+
+        .payload-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 24px;
+            color: var(--color-cyan);
+        }
+
+        .payload-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .payload-card p {
+            font-size: 13px;
+            color: var(--color-gray-500);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .payloads-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Technology Section */
+        .advantages-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 32px 20px;
+            text-align: center;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .advantage-card:hover {
+            border-color: rgba(0, 180, 216, 0.5);
+            box-shadow: 0 0 30px rgba(0, 180, 216, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .advantage-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            color: var(--color-gold);
+        }
+
+        .advantage-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .advantage-card p {
+            font-size: 12px;
+            color: var(--color-gray-500);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .advantages-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .advantages-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Cost Exchange Section */
+        .cost-exchange-wrapper {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cost-number {
+            text-align: center;
+        }
+
+        .cost-ratio {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(48px, 12vw, 120px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--color-gold);
+            line-height: 1;
+        }
+
+        .cost-ratio-label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-gray-500);
+            margin-top: 12px;
+        }
+
+        .cost-item {
+            text-align: center;
+        }
+
+        .cost-item-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .cost-item-amount {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--color-cyan);
+            margin-bottom: 8px;
+        }
+
+        .cost-item-desc {
+            font-size: 12px;
+            color: var(--color-gray-500);
+        }
+
+        @media (max-width: 768px) {
+            .cost-exchange-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Test Results Section */
+        .test-results-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .test-metric {
+            font-family: 'Orbitron', monospace;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            color: var(--color-cyan);
+        }
+
+        .test-metric strong {
+            color: var(--color-gold);
+        }
+
+        .test-detail {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        /* Roadmap Section */
+        .roadmap-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .roadmap-phase {
+            position: relative;
+        }
+
+        .phase-year {
+            font-family: 'Orbitron', monospace;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--color-gold);
+            margin-bottom: 16px;
+        }
+
+        .phase-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .phase-items {
+            font-size: 13px;
+            color: var(--color-gray-500);
+            line-height: 1.8;
+        }
+
+        .phase-items li {
+            list-style: none;
+            padding-left: 16px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .phase-items li:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 4px;
+            height: 4px;
+            background-color: var(--color-cyan);
+            border-radius: 50%;
+        }
+
+        @media (max-width: 1024px) {
+            .roadmap-timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .roadmap-timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Quote Banner */
+        .quote-banner {
+            position: relative;
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.08) 0%, rgba(212, 148, 58, 0.05) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 120px 60px;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(28px, 5vw, 56px);
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.4;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            text-align: center;
+            font-size: 16px;
+            color: var(--color-cyan);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--color-gray-200);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            color: var(--color-white);
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--color-gray-500);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: rgba(0, 180, 216, 0.3);
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 40px;
+            background-color: var(--color-gold);
+            color: var(--bg-dark);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .btn-submit:hover {
+            background-color: transparent;
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+            box-shadow: 0 0 20px rgba(212, 148, 58, 0.3);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 180, 216, 0.1);
+            border: 1px solid rgba(0, 180, 216, 0.2);
+            border-radius: 4px;
+            color: var(--color-cyan);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--color-gray-500);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 20px;
+            }
+
+            .section-title {
+                margin-bottom: 40px;
+            }
+
+            nav {
+                padding: 16px 20px;
+            }
+
+            .quote-banner {
+                padding: 80px 20px;
+            }
+
+            .cost-exchange-wrapper {
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2"/>
+                <circle cx="50" cy="30" r="8" fill="currentColor"/>
+                <path d="M50 38 L60 50 L50 62 L40 50 Z" fill="currentColor"/>
+                <path d="M50 35 L75 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Prometheus Solar
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#problem">Challenge</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video class="hero-video-bg" autoplay muted loop playsinline>
+            <source src="hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Securing Earth From Orbit</h1>
+            <p class="hero-subtitle">SOLARIS Space-Based Laser Defense</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Invest Now</button>
+                <button class="btn btn-secondary">Learn More</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5v10M12 20v0" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="fade-in">
+        <p class="problem-statement">
+            <strong>$800 billion</strong> in space infrastructure.<br>
+            <strong>Zero</strong> active defense.
+        </p>
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-value" data-target="800">0</div>
+                <div class="stat-label">Billion USD Space Assets</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-value" data-target="1000">0</div>
+                <div class="stat-label">Active Satellites</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-value" data-target="5000">0</div>
+                <div class="stat-label">Debris Fragments</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-value" data-target="0">0</div>
+                <div class="stat-label">Defense Systems</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="fade-in">
+        <h2 class="section-title">SOLARIS</h2>
+        <p class="solution-subtitle">Space-Based Directed-Energy Defense</p>
+        <div class="payloads-grid">
+            <div class="payload-card fade-in">
+                <svg class="payload-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2"/>
+                    <path d="M50 20 L60 35 L50 35 L40 35 Z" fill="currentColor"/>
+                    <circle cx="50" cy="55" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M30 50 L70 50 M50 30 L50 70" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <h3>Radar</h3>
+                <p>Multi-band target acquisition and tracking with sub-meter accuracy across all orbital altitudes.</p>
+            </div>
+            <div class="payload-card fade-in">
+                <svg class="payload-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <rect x="20" y="20" width="60" height="60" stroke="currentColor" stroke-width="2" rx="4"/>
+                    <circle cx="50" cy="50" r="12" stroke="currentColor" stroke-width="2"/>
+                    <line x1="30" y1="30" x2="70" y2="70" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="70" y1="30" x2="30" y2="70" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <h3>Machine Vision</h3>
+                <p>AI-driven threat classification and autonomous target identification with zero false positives.</p>
+            </div>
+            <div class="payload-card fade-in">
+                <svg class="payload-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2"/>
+                    <path d="M50 15 L55 45 L50 50 L45 45 Z" fill="currentColor"/>
+                    <path d="M50 50 L85 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M50 50 L60 65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>Laser Payload</h3>
+                <p>1.1kW directed-energy weapon system with microsecond engagement response time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Edge Section -->
+    <section id="technology" class="fade-in">
+        <h2 class="section-title">Technology Edge</h2>
+        <div class="advantages-container">
+            <div class="advantage-card fade-in">
+                <svg class="advantage-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2"/>
+                    <path d="M30 50 L50 30 L70 50 L70 70 L30 70 Z" fill="currentColor" opacity="0.2"/>
+                    <path d="M40 60 L40 70 M60 60 L60 70" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>Precision Targeting</h3>
+                <p>Microsecond accuracy with minimal collateral impact.</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <svg class="advantage-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2"/>
+                    <path d="M50 20 L65 50 L50 80 L35 50 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <circle cx="50" cy="50" r="6" fill="currentColor"/>
+                </svg>
+                <h3>Low Collateral</h3>
+                <p>Contained energy transfer eliminates cascade debris.</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <svg class="advantage-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <path d="M50 20 L80 50 L50 80 L20 50 Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M50 35 L65 50 L50 65 L35 50 Z" fill="currentColor" opacity="0.3"/>
+                </svg>
+                <h3>Rapid Response</h3>
+                <p>Sub-second threat engagement across LEO, MEO, GEO.</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <svg class="advantage-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <rect x="25" y="30" width="50" height="40" stroke="currentColor" stroke-width="2" rx="4"/>
+                    <line x1="35" y1="40" x2="65" y2="40" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="35" y1="50" x2="65" y2="50" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="35" y1="60" x2="65" y2="60" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <h3>Cost Efficient</h3>
+                <p>1:20 cost exchange vs traditional systems.</p>
+            </div>
+            <div class="advantage-card fade-in">
+                <svg class="advantage-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="2"/>
+                    <path d="M50 30 L60 45 L50 50 L40 45 Z" fill="currentColor"/>
+                    <path d="M50 50 L50 70" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>Autonomous Ops</h3>
+                <p>AI-powered decision making with kill-chain automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Exchange Section -->
+    <section class="fade-in" style="padding: 120px 60px;">
+        <h2 class="section-title">Economics of Defense</h2>
+        <div class="cost-exchange-wrapper">
+            <div class="cost-item fade-in">
+                <div class="cost-item-title">SOLARIS Cost</div>
+                <div class="cost-item-amount">$25M</div>
+                <div class="cost-item-desc">Complete orbital platform deployment</div>
+            </div>
+            <div class="cost-number">
+                <div class="cost-ratio">1:20</div>
+                <div class="cost-ratio-label">Cost Exchange</div>
+            </div>
+            <div class="cost-item fade-in">
+                <div class="cost-item-title">Target Value</div>
+                <div class="cost-item-amount">$500M</div>
+                <div class="cost-item-desc">Typical satellite constellation asset</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Results Section -->
+    <section class="fade-in" style="padding: 120px 60px;">
+        <h2 class="section-title">Field Results</h2>
+        <div class="test-results-text">
+            <div class="test-metric"><strong>1 second</strong> â Visible Damage</div>
+            <div class="test-metric"><strong>3 seconds</strong> â Target Destroyed</div>
+            <p class="test-detail">
+                1.1kW laser test at 2.5km modeled distance. Full-scale engagement test scheduled Q4 2025.
+            </p>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="fade-in" style="padding: 120px 60px;">
+        <h2 class="section-title">Deployment Timeline</h2>
+        <div class="roadmap-timeline">
+            <div class="roadmap-phase fade-in">
+                <div class="phase-year">2025</div>
+                <div class="phase-title">Phase I</div>
+                <ul class="phase-items">
+                    <li>Payload integration</li>
+                    <li>Ground testing</li>
+                    <li>First prototype completion</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase fade-in">
+                <div class="phase-year">2026</div>
+                <div class="phase-title">Phase II</div>
+                <ul class="phase-items">
+                    <li>LEO demo mission</li>
+                    <li>Live engagement test</li>
+                    <li>Regulatory approval</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase fade-in">
+                <div class="phase-year">2027-2028</div>
+                <div class="phase-title">Phase III</div>
+                <ul class="phase-items">
+                    <li>Orbital deployment</li>
+                    <li>Constellation build</li>
+                    <li>Operational handoff</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase fade-in">
+                <div class="phase-year">2029-2030</div>
+                <div class="phase-title">Phase IV</div>
+                <ul class="phase-items">
+                    <li>Global coverage</li>
+                    <li>Autonomous defense</li>
+                    <li>Redundancy systems</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Banner -->
+    <section class="quote-banner">
+        <p class="quote-text">SOLARIS doesn't start wars in space. We end them before they begin.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+        <h2 class="section-title">Invest in the Future</h2>
+        <p class="contact-intro">Join us in securing Earth's orbital domain</p>
+        <div class="contact-wrapper">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="organization">Organization</label>
+                    <input type="text" id="organization" name="organization" placeholder="Your organization" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="interest">Interest</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">Select your interest</option>
+                        <option value="investment">Investment Opportunity</option>
+                        <option value="partnership">Strategic Partnership</option>
+                        <option value="technology">Technology License</option>
+                        <option value="government">Government Inquiry</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your interest..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit">Submit Inquiry</button>
+            </form>
+            <div class="form-success" id="formSuccess">
+                Thank you for your inquiry. We will be in touch within 48 hours.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Prometheus Solar SRL â Turin, Italy â 2025</p>
+    </footer>
+
+    <script>
+        // Lenis smooth scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+        // GSAP ScrollTrigger registration
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            lastScrollY = window.scrollY;
+            if (lastScrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Animate all fade-in elements on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach((element) => {
+            gsap.to(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 80%',
+                    once: true,
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out',
+            });
+        });
+
+        // Counter animation for stats
+        const statValues = document.querySelectorAll('.stat-value');
+        statValues.forEach((stat) => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            if (target > 0) {
+                gsap.to(stat, {
+                    scrollTrigger: {
+                        trigger: stat,
+                        start: 'top 80%',
+                        once: true,
+                    },
+                    textContent: target,
+                    duration: 2.5,
+                    ease: 'power2.out',
+                    snap: { textContent: 1 },
+                });
+            }
+        });
+
+        // Cost ratio animation
+        const costRatio = document.querySelector('.cost-ratio');
+        gsap.to(costRatio, {
+            scrollTrigger: {
+                trigger: costRatio,
+                start: 'top 80%',
+                once: true,
+            },
+            textContent: '1:20',
+            duration: 2,
+            ease: 'back.out',
+            snap: { textContent: 1 },
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simulate form submission
+            gsap.to(contactForm, {
+                duration: 0.4,
+                opacity: 0,
+                pointerEvents: 'none',
+                onComplete: () => {
+                    gsap.to(formSuccess, {
+                        duration: 0.6,
+                        display: 'block',
+                        opacity: 1,
+                    });
+                },
+            });
+        });
+
+        // Parallax effect on hero video
+        const heroVideo = document.querySelector('.hero-video-bg');
+        gsap.to(heroVideo, {
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.5,
+                onUpdate: (self) => {
+                    heroVideo.style.transform = `translateY(${self.getVelocity() * 0.1}px)`;
+                },
+            },
+        });
+
+        // Prevent hero video parallax on load
+        window.addEventListener('load', () => {
+            ScrollTrigger.refresh();
+        });
+    </script>
+</body>
+</html>
